@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #181815;
+  --color-foreground: #D2CFC9;
+  --color-accent: #C15F3C;
+  --color-accent-hover: #fb923c;
+}
+
+html {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,23 @@
+---
+interface Props {
+  href: string;
+  class?: string;
+  external?: boolean;
+  variant?: "default" | "inline";
+}
+
+const { href, class: className, external, variant = "default" } = Astro.props;
+
+const variants = {
+  default: "hover:text-accent hover:underline underline-offset-4 transition-colors duration-200",
+  inline: "text-accent underline-offset-4 hover:text-accent-hover transition-colors duration-200",
+};
+---
+
+<a
+  href={href}
+  class:list={[variants[variant], className]}
+  {...external && { target: "_blank", rel: "noopener noreferrer" }}
+>
+  <slot />
+</a>
