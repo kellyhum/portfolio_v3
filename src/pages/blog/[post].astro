@@ -22,7 +22,7 @@ const { minutesRead, wordCount } = remarkPluginFrontmatter;
 
     <!-- header -->
     <div class="flex flex-col gap-3">
-      <h1 class="font-mono text-xl font-semibold text-foreground">{entry.data.title}</h1>
+      <h1 class="font-mono text-2xl font-semibold text-foreground">{entry.data.title}</h1>
       <div class="flex items-center gap-3">
         <Label>{entry.data.pubDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</Label>
         <span class="text-border">·</span>
@@ -38,9 +38,9 @@ const { minutesRead, wordCount } = remarkPluginFrontmatter;
     <hr class="border-border" />
 
     <!-- content -->
-    <div class="prose prose-invert max-w-none">
-      <Content />
-    </div>
+    <div class="prose prose-invert max-w-none prose-p:text-sm prose-p:text-muted prose-p:leading-relaxed">
+  <Content />
+</div>
 
   </div>
 </Base>
