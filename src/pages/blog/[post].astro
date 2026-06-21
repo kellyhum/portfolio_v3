@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
-import BaseLayout from "../../layouts/Base.astro";
+import Base from "../../layouts/Base.astro";
+import Tag from "../../components/Tag.astro";
+import Label from "../../components/typography/Label.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -13,11 +15,32 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, remarkPluginFrontmatter } = await render(entry);
 const { minutesRead, wordCount } = remarkPluginFrontmatter;
-
-console.log(remarkPluginFrontmatter);
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description}>
-  <p>{wordCount} words · {minutesRead}</p>
-  <Content />
-</BaseLayout>
+<Base title={entry.data.title} description={entry.data.description}>
+  <div class="flex flex-col gap-8">
+
+    <!-- header -->
+    <div class="flex flex-col gap-3">
+      <h1 class="font-mono text-xl font-semibold text-foreground">{entry.data.title}</h1>
+      <div class="flex items-center gap-3">
+        <Label>{entry.data.pubDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</Label>
+        <span class="text-border">·</span>
+        <Label>{wordCount} words</Label>
+        <span class="text-border">·</span>
+        <Label>{minutesRead}</Label>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {entry.data.tags.map((tag) => <Tag tag={tag} />)}
+      </div>
+    </div>
+
+    <hr class="border-border" />
+
+    <!-- content -->
+    <div class="prose prose-invert max-w-none">
+      <Content />
+    </div>
+
+  </div>
+</Base>

@@ -40,7 +40,7 @@ const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDa
         <br />
         <br />
 
-        I play in CTFs with <Link href="https://maplebacon.org/" variant="inline" external>Maple Bacon</Link>, specifically in reverse engineering and forensics, but also some binary exploitation (pwn). 
+        I play in CTFs with <Link href="https://maplebacon.org/" variant="inline" external>Maple Bacon</Link>, specifically in reverse engineering and forensics, but also binary exploitation (pwn). 
         My writeups and general tech thoughts are <Link href="/blog" variant="inline">here</Link>, or at the "blog" navlink above.
 
         <br />
@@ -49,7 +49,7 @@ const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDa
 
         <br />
         <br />
-        But outside of tech, I'm also an avid board games/card games enthusiast, badminton player, and language learner - feel free to reach out!
+        But outside of tech, I'm also an avid board/card games enthusiast, badminton player, and language learner - feel free to reach out!
       </Body>
       <SocialLinks />
     </section>
@@ -81,6 +81,13 @@ const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDa
             </Label>
           </div>
           <Body class="mt-1">{post.data.description}</Body>
+          <div class="flex flex-wrap gap-2 mt-3">
+            {post.data.tags.map((tag) => (
+              <span class="font-mono text-xs text-accent border border-accent/40 rounded-full px-2 py-0.5">
+                #{tag}
+              </span>
+            ))}
+        </div>
         </Card>
       ))}
       <Link href="/blog" class="text-xs font-mono">All Posts →</Link>

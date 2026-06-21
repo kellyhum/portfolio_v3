@@ -13,8 +13,6 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
   markdown: {
-    processor: unified({
-      remarkPlugins: [remarkReadingTime],
-    }),
+    remarkPlugins: [remarkReadingTime],
   },
 });

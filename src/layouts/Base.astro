@@ -2,6 +2,7 @@
 import Link from "../components/Link.astro";
 import Container from "../components/Container.astro";
 import SocialLinks from "../components/SocialLinks.astro";
+import { siteData } from "../data/site";
 import "../styles/global.css";
 
 interface Props {
@@ -11,10 +12,10 @@ interface Props {
 
 const { title, description } = Astro.props;
 const navLinks = [
-  { href: "#about", label: "about" },
-  { href: "#experience", label: "experience" },
+  { href: "/#about", label: "about" },
+  { href: "/#experience", label: "experience" },
   { href: "/blog", label: "blog" },
-  { href: "#projects", label: "projects" },
+  { href: "/#projects", label: "projects" },
 ];
 ---
 
@@ -29,7 +30,7 @@ const navLinks = [
         
     <header class="sticky top-0 z-50 py-6 bg-background/70 backdrop-blur-md">
       <Container class="flex items-center justify-between">
-          <Link href="/">$ {title}</Link>
+          <Link href="/">$ {siteData.name}</Link>
 
           <nav class="flex gap-4">
               {navLinks.map(({href, label}) => (
@@ -48,7 +49,7 @@ const navLinks = [
     <footer class="w-full pt-16 pb-6">
         <Container class="flex justify-between items-center">
             <SocialLinks />
-            <p>&copy; {new Date().getFullYear()} {title}</p>
+            <p>&copy; {new Date().getFullYear()} {siteData.name}</p>
         </Container>
     </footer>
   </body>
