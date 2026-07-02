@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
   --color-background: #181815;
@@ -9,4 +10,18 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/*hide the emoji at the end of the footnotes*/
+a[data-footnote-backref] {
+  display: none;
+}
+
+/*overriding the default h2 of the footnote heading to match the h3 of the normal headings*/
+.prose [data-footnotes] > h2 {
+  font-size: 1.25em;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  line-height: 1.6;
+  font-weight: 600;
 }
