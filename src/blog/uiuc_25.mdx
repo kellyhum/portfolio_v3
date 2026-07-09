@@ -1,0 +1,35 @@
+### rev/flag_checker 
+From the title, we can pretty much assume that this is going to be a flag checker program.
+
+On running the binary, we can see that it accepts 8 numerical inputs and auto-exits when it's non-numeric (ascii):
+![[Pasted image 20260708231415.png|485]]
+
+Alright, we now know what it vaguely does - let's look at the source code.
+
+Opening the binary in Ghidra, we have a pretty nicely named `main` function:
+![[Pasted image 20260708231823.png|426]]
+
+The `local_10` variable looks like it's just declaring space, so my focus shifted to the next interesting function - `get_input`.
+
+##### `get_input`
+`get_input` was fairly straightfoward, since there were only two for loops. 
+
+One area to note is that it seems to jump by 4 each iteration, if you specifically look at the `local_10 * 4` and `local_c * 4` parts - which means, Ghidra most likely mistyped an `int` array  as a `long`. Let's fix this by switching `param_1`'s type to an `int*`!
+
+In terms of functionality, the first for loop seems to be sending `user_input` into a specific address, while the second for loop checks whether each `user_input_char` is < some large decimal number, which we can call `X`. Technically if `user_input_char` is above `X`, it'll return the remainder of `value % X`, but we can assume that since most numbers are less than `X`, it'll just return the `input_number` unchanged.
+
+This function doesn't seem to be doing much, so we can move onto the next.
+
+![[Pasted image 20260708232143.png|384]]
+![[Pasted image 20260708234311.png|355]]
+
+##### `check_input`
+`check_input` seems more interesting...
+
+After doing some light renaming (the `counter` variable) and retyping (the same `long` to `int*` conversion as `get_input`), we end up with:
+![[Pasted image 20260708235232.png|577]]
+
+From the looks of it, this functions seems to do two things:
+- calculate some variable `iVar = F(test_pt[idx], param_1[counter], 0xffffff2f)`
+- if `iVar` is not equal to the `test_ct[idx]`, then break out of the loop and `return 0`
+- otherwise, continue looping until all 8 values have been ran, and `return 1
