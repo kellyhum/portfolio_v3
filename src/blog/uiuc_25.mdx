@@ -1,35 +1,137 @@
-### rev/flag_checker 
+---
+title: "UIUC '25 - rev/flag_checker"
+description: "An easier rev challenge"
+pubDate: 2026-07-09
+tags: ["ctfs", "reverse-engineering", "training"]
+---
+
+### TL;DR/Summary
+
+Flag-checker where you input 8 numbers; all 8 must be correct to get the flag.
+
+The `check_input` function calls `F`, which does binary exponentiation with the `user_input` and some `internal_value`. If that value doesn't match the `expected_value`, break.
+
+Use dynamic analysis (pwndbg or others) to set a breakpoint, get the `internal_value` and `expected_value` so that you can figure out what `user_input` should be passed in.
+
+The program flow:
+- `main()`
+- `get_input()` populates the `user_input` array
+- `check_input()`
+	- for each index, value in the `user_input` array
+		- `modified_value = F(value)`
+		- if that `modified_value` doesn't match the `ciphertext(index)`
+			- exit the program -> no flag
+	- `F(value)`
+		- return `plaintext(index) ^ user_input(index)`
+
+### Initial Analysis
 From the title, we can pretty much assume that this is going to be a flag checker program.
 
 On running the binary, we can see that it accepts 8 numerical inputs and auto-exits when it's non-numeric (ascii):
-![[Pasted image 20260708231415.png|485]]
+
+![testing the inputs of flag_checker](/images/uiuc/inputs.png)
 
 Alright, we now know what it vaguely does - let's look at the source code.
 
-Opening the binary in Ghidra, we have a pretty nicely named `main` function:
-![[Pasted image 20260708231823.png|426]]
+### Static Analysis
 
-The `local_10` variable looks like it's just declaring space, so my focus shifted to the next interesting function - `get_input`.
+Opening the binary in Ghidra, we have a pretty nicely named `main` function (as in, we don't have to *find* the main function):
+![the decompiled main function](/images/uiuc/main.png)
 
-##### `get_input`
-`get_input` was fairly straightfoward, since there were only two for loops. 
 
-One area to note is that it seems to jump by 4 each iteration, if you specifically look at the `local_10 * 4` and `local_c * 4` parts - which means, Ghidra most likely mistyped an `int` array  as a `long`. Let's fix this by switching `param_1`'s type to an `int*`!
+The `local_10` variable looks like it's just declaring space, so let's look at the next interesting function - `get_input`.
+
+#### get_input
+`get_input` was fairly straightforward, since there were only two for loops. 
+
+One area to note is that it seems to jump by 4 each iteration, if you specifically look at the `local_10 * 4` and `local_c * 4` parts - which means, Ghidra most likely mistyped an `int` array  as a `long`. Let's fix this by switching `param_1`'s type to an `int*`, which cleans up the code a bit.
 
 In terms of functionality, the first for loop seems to be sending `user_input` into a specific address, while the second for loop checks whether each `user_input_char` is < some large decimal number, which we can call `X`. Technically if `user_input_char` is above `X`, it'll return the remainder of `value % X`, but we can assume that since most numbers are less than `X`, it'll just return the `input_number` unchanged.
 
 This function doesn't seem to be doing much, so we can move onto the next.
 
-![[Pasted image 20260708232143.png|384]]
-![[Pasted image 20260708234311.png|355]]
+![the initial, unrenamed get_input function](/images/uiuc/get_input_initial.png)
+![the new, renamed get_input function](/images/uiuc/get_input_renamed.png)
 
-##### `check_input`
+#### check_input
 `check_input` seems more interesting...
 
 After doing some light renaming (the `counter` variable) and retyping (the same `long` to `int*` conversion as `get_input`), we end up with:
-![[Pasted image 20260708235232.png|577]]
+![the initial, unrenamed check_input function](/images/uiuc/check_input_initial.png)
+![the initial, unrenamed check_input function](/images/uiuc/check_input_renamed.png)
 
-From the looks of it, this functions seems to do two things:
+From the looks of it, `check_input` seems to do two things:
 - calculate some variable `iVar = F(test_pt[idx], param_1[counter], 0xffffff2f)`
-- if `iVar` is not equal to the `test_ct[idx]`, then break out of the loop and `return 0`
-- otherwise, continue looping until all 8 values have been ran, and `return 1
+- if `iVar` is not equal to the `test_ct[idx]`
+	- break out of the loop and `return 0`
+- else, continue looping until all 8 values have been ran, and `return 1`
+
+We also know that `get_input(local_38)` was called with `local_38`, and that stores the user input in `local_38`. Which means, `check_input(local_38)` would have `param_1 == local_38`.
+
+In other words, `iVar` would be `iVar = F(test_pt[idx], user_input[counter], 0xffffff2f)`
+
+#### F
+This seems to be the core encryption part of the flag - there's some sort of modulo and division (the `>>1`) happening.
+
+From the for loop, we see that it takes the `user_input` integer and divides by 2 each iteration.
+
+Inside the for loop, if the current bit is 1, it multiplies the result by the base (can ignore the modulo because it's a very large number).
+
+Lastly, no matter what, it squares the base.
+
+A quick Google search shows that this format is binary exponentiation:
+![google overview of binary exponentiation](/images/uiuc/binary_exponentiation.png)
+
+![the initial, unrenamed f function](/images/uiuc/f_initial.png)
+![the new, renamed f function](/images/uiuc/f_renamed.png)
+
+
+At this point, our goals are:
+- find the value of `test_pt` -> this helps us figure out what the base exp is
+- find the value of `test_ct` -> this helps us figure out what result is needed
+- because, using these two values, we can figure out what the `user_input` should be
+
+### Dynamic Analysis
+
+Broadly, I followed these steps:
+1. Set a breakpoint at `check_input`
+	1. ![opening the binary in pwndbg and setting a breakpoint](/images/uiuc/pwndbg.png)
+2. Find the current base address of the program using `piebase` (`vmmap` also works though)
+	1. ![finding the current base address with piebase](/images/uiuc/piebase.png)
+3. The `test_pt` array lives at `0x00102040` in Ghidra, which means it has an offset of `0x2040` from the base address. We want to view the values at `test_pt`, and we know those would theoretically be decimals. So, let's run `x/100wd 0x55555554000+0x2040` (100 chunks, each 4 bytes in size, in decimal format)
+	1. ![the test pt and ct values at that breakpoint](/images/uiuc/test_pt_ct.png)
+
+At this point, we have the values of `test_pt` and `test_ct`, so we can write a script to get the `user_input` values from it
+
+### Script
+```python
+# extract test_pt and test_ct into arrays
+# use sympy to reverse the exponentation
+# print the inputs -> manually entered it into the program
+
+from sympy import *
+
+test_pt = [577090037, 2444712010, 3639700191, 3445702192, 3280387012, 271041745, 1095513148, 506456969]
+
+test_ct = [3695492958, 1526668524, 3790189762, 20093842, 2409408810, 239453620, 1615481745, 1887562585]
+  
+inputs = []
+
+for idx, base in enumerate(test_pt):
+    modulo = 0xffffff2f
+    result = test_ct[idx]
+    exponent = discrete_log(modulo, result, base)
+    inputs.append(exponent)
+
+print(inputs)
+```
+
+### Flag 
+-  `sigpwny{CrackingDiscreteLogs4TheFun/Lols}`
+
+### Learnings
+- pt/ct mean plaintext and ciphertext
+- got more practice w/ changing types in ghidra
+- able to identify binary exponentation
+- learned about piebase in pwndbg
+- realized sympy as a library existed
