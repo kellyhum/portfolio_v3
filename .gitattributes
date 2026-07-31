@@ -1,2 +1,1 @@
-*.mdx linguist-documentation=true
-*.md linguist-documentation=true
+src/blog/* linguist-vendored=true
