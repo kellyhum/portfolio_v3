@@ -2,26 +2,26 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-background: #181815;
-  --color-foreground: #D2CFC9;
-  --color-accent: #C15F3C;
-  --color-accent-hover: #fb923c;
+    --color-background: #1a1a1a;
+    --color-foreground: #d2cfc9;
+    --color-accent: #c15f3c;
+    --color-accent-hover: #fb923c;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 /*hide the emoji at the end of the footnotes*/
 a[data-footnote-backref] {
-  display: none;
+    display: none;
 }
 
 /*overriding the default h2 of the footnote heading to match the h3 of the normal headings*/
 .prose [data-footnotes] > h2 {
-  font-size: 1.25em;
-  margin-top: 1.6em;
-  margin-bottom: 0.6em;
-  line-height: 1.6;
-  font-weight: 600;
+    font-size: 1.25em;
+    margin-top: 1.6em;
+    margin-bottom: 0.6em;
+    line-height: 1.6;
+    font-weight: 600;
 }
