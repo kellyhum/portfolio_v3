@@ -5,59 +5,62 @@ import SocialLinks from "../components/SocialLinks.astro";
 import { siteData } from "../data/site";
 import "../styles/global.css";
 
-import Analytics from '@vercel/analytics/astro'
-import SpeedInsights from "@vercel/speed-insights/astro"
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
 
 interface Props {
-  title: string;
-  description?: string;
+    title: string;
+    description?: string;
 }
 
 const { title, description } = Astro.props;
 const navLinks = [
-  { href: "/#about", label: "about" },
-  { href: "/#projects", label: "projects" },
-  { href: "/blog", label: "blog" },
+    { href: "/#about", label: "about" },
+    { href: "/#projects", label: "projects" },
+    { href: "/blog", label: "blog" },
 ];
 ---
 
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <Analytics />
-    <SpeedInsights />
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-  </head>
-  <body class="bg-background text-foreground flex flex-col min-h-svh mx-25">
-        
-    <header class="sticky top-0 z-50 py-6 bg-background/70 backdrop-blur-md">
-      <Container class="flex items-center justify-between">
-          <Link href="/">$ {siteData.name}</Link>
+        <Analytics />
+        <SpeedInsights />
 
-          <nav class="flex gap-4">
-              {navLinks.map(({href, label}) => (
-                  <Link href={href}>{label}</Link>
-              ))}
-          </nav>
-      </Container>
-    </header>
+        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+    </head>
+    <body class="bg-background text-foreground flex flex-col min-h-svh mx-15">
+        <header
+            class="sticky top-0 z-50 py-6 bg-background/70 backdrop-blur-md"
+        >
+            <Container class="flex items-center justify-between">
+                <Link href="/">$ {siteData.name}</Link>
 
-    <main class="w-full flex-1">
-        <Container>
-            <slot />
-        </Container>
-    </main>
+                <nav class="flex gap-4">
+                    {
+                        navLinks.map(({ href, label }) => (
+                            <Link href={href}>{label}</Link>
+                        ))
+                    }
+                </nav>
+            </Container>
+        </header>
 
-    <footer class="w-full pt-16 pb-6">
-        <Container class="flex justify-between items-center">
-            <SocialLinks />
-            <p>&copy; {new Date().getFullYear()} {siteData.name}</p>
-        </Container>
-    </footer>
-  </body>
+        <main class="w-full flex-1">
+            <Container>
+                <slot />
+            </Container>
+        </main>
+
+        <footer class="w-full pt-16 pb-6">
+            <Container class="flex justify-between items-center">
+                <SocialLinks />
+                <p>&copy; {new Date().getFullYear()} {siteData.name}</p>
+            </Container>
+        </footer>
+    </body>
 </html>

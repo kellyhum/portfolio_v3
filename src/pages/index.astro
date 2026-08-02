@@ -5,102 +5,146 @@ import SocialLinks from "../components/SocialLinks.astro";
 
 import SectionHeading from "../components/typography/SectionHeading.astro";
 import Body from "../components/typography/Body.astro";
+import CTFHeatmap from "../components/CTFHeatmap";
 
-import { getCollection } from 'astro:content';
+import { getCollection } from "astro:content";
 
-import { siteData } from '../data/site';
-import { projects } from '../data/projects';
+import { siteData } from "../data/site";
+import { projects } from "../data/projects";
+import { ctfActivity } from "../data/ctf-activity";
 
-const posts = await getCollection('blog');
-const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = await getCollection("blog");
+const sortedPosts = posts.sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
 ---
 
 <BaseLayout title={siteData.name} description={siteData.description}>
-  <div class="flex flex-col gap-12">
+    <div class="flex flex-col gap-12">
+        <section class="flex flex-col gap-8 pt-8" id="about">
+            <Body>
+                Hey! I'm Kelly - 4th year CS student at <Link
+                    href="https://www.ubc.ca/"
+                    variant="inline"
+                    external>UBC</Link
+                >, interested in security engineering, software/product, and
+                vulnerability research.
 
-    <section class="flex flex-col gap-8 pt-8" id="about">
-      <Body>
-        Hey! I'm Kelly - 4th year CS student at <Link href="https://www.ubc.ca/" variant="inline" external>UBC</Link>, based in Vancouver.
+                <br />
+                <br />
 
-        <br />
-        <br />
+                I'm an incoming Security Engineer Intern at <Link
+                    href="https://1password.com/"
+                    variant="inline"
+                    external>1Password</Link
+                >
+                , currently researching defenses for OT cybersecurity network DoS
+                attacks under Professor Aastha Mehta, broadly part of the <Link
+                    href="https://systopia.cs.ubc.ca/"
+                    variant="inline"
+                    external>Systopia Lab</Link
+                >.
 
-        I'm an incoming Security Engineer Intern at <Link href="https://1password.com/" variant="inline" external>1Password</Link>
-        , currently researching defenses for OT cybersecurity network DoS attacks under Professor Aastha Mehta, broadly part of the <Link href="https://systopia.cs.ubc.ca/"  variant="inline" external>Systopia Lab</Link>. 
-        
-        <br />
-        <br />
+                <br />
+                <br />
 
-        Previously interned at <Link href="https://www.algaecal.com/en-ca" variant="inline" external>AlgaeCal</Link> and <Link href="https://aquaticinformatics.com/" variant="inline" external>Aquatic Informatics</Link> for software, 
-        building components and doing E2E testing. 
-        Also forayed into business as an IT Enterprise Architecture intern at <Link href="https://www.bchydro.com/index.html" variant="inline" external>BC Hydro</Link>
-        - covered everything from OT/IT cybersecurity market research, VR and robotics.
+                Previously interned at <Link
+                    href="https://aquaticinformatics.com/"
+                    variant="inline"
+                    external>Aquatic Informatics</Link
+                > and <Link
+                    href="https://www.algaecal.com/en-ca"
+                    variant="inline"
+                    external>AlgaeCal</Link
+                > for software, building components and doing E2E testing. Also forayed
+                into business as an IT Enterprise Architecture intern at <Link
+                    href="https://www.bchydro.com/index.html"
+                    variant="inline"
+                    external>BC Hydro</Link
+                >, doing OT/IT cybersecurity market research, VR and robotics.
 
-        <br />
-        <br />
+                <br />
+                <br />
 
-        I play in CTFs with <Link href="https://maplebacon.org/" variant="inline" external>Maple Bacon</Link>, specifically in reverse engineering and forensics, but also binary exploitation (pwn). 
-        My writeups and general tech thoughts are <Link href="/blog" variant="inline">here</Link>.
+                I play in CTFs with <Link
+                    href="https://maplebacon.org/"
+                    variant="inline"
+                    external>Maple Bacon</Link
+                >, specifically reverse engineering and forensics, but also
+                learning binary exploitation (pwn). My writeups and general tech
+                thoughts are <Link href="/blog" variant="inline">here</Link>,
+                and the calendar below functions as a CTF "habit tracker", if
+                you will.
+            </Body>
+            <CTFHeatmap data={ctfActivity} client:load />
+            <SocialLinks />
+        </section>
 
-        <br />
-        <br />
-        In a nutshell, I'm interested in security engineering, software engineering, and vulnerability/malware research.
+        <section class="flex flex-col gap-4">
+            <SectionHeading id="blog">[recent posts]</SectionHeading>
+            <table class="w-full border-collapse">
+                <tbody>
+                    {
+                        sortedPosts.map((post) => (
+                            <tr
+                                class="group cursor-pointer"
+                                style="border-bottom: 1px solid rgba(124, 124, 120, 0.4);"
+                                onclick={`window.location.href='/blog/${post.id}'`}
+                            >
+                                <td class="py-4 pr-8">
+                                    <span class="text-base text-foreground group-hover:text-accent transition-colors duration-200">
+                                        {post.data.title}
+                                    </span>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        {post.data.tags.map((tag: string) => (
+                                            <span class="font-mono text-xs text-accent border border-accent/40 rounded-full px-2 py-0.5">
+                                                #{tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </td>
+                                <td class="py-4 font-mono text-xs text-muted text-right whitespace-nowrap align-top">
+                                    {post.data.pubDate.toLocaleDateString(
+                                        "en-US",
+                                        { month: "short", year: "numeric" },
+                                    )}
+                                </td>
+                            </tr>
+                        ))
+                    }
+                </tbody>
+            </table>
+            <Link href="/blog" class="text-xs">All Posts →</Link>
+        </section>
 
-        <br />
-        <br />
-        Outside of tech, I'm also an avid board/card games enthusiast, badminton player, and language learner - feel free to reach out!
-      </Body>
-      <SocialLinks />
-    </section>
-
-    <section class="flex flex-col gap-4">
-      <SectionHeading id="blog">/recent posts</SectionHeading>
-      <table class="w-full border-collapse">
-        <tbody>
-          {sortedPosts.map((post) => (
-            <tr
-              class="group cursor-pointer"
-              style="border-bottom: 1px solid rgba(124, 124, 120, 0.4);"
-              onclick={`window.location.href='/blog/${post.id}'`}
-            >
-              <td class="py-4 pr-8">
-                <span class="text-base text-foreground group-hover:text-accent transition-colors duration-200">
-                  {post.data.title}
-                </span>
-                <div class="flex flex-wrap gap-2 mt-2">
-                  {post.data.tags.map((tag: string) => (
-                    <span class="font-mono text-xs text-accent border border-accent/40 rounded-full px-2 py-0.5">
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              </td>
-              <td class="py-4 font-mono text-xs text-muted text-right whitespace-nowrap align-top">
-                {post.data.pubDate.toLocaleDateString("en-US", { month: "short", year: "numeric" })}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <Link href="/blog" class="text-xs">All Posts →</Link>
-    </section>
-
-    <section class="flex flex-col gap-4">
-      <SectionHeading id="projects">/projects</SectionHeading>
-      <div class="flex flex-col gap-3">
-        {projects.map((project) => (
-          <div class="rounded-md p-4 flex flex-col gap-2" style="background: color-mix(in srgb, var(--color-background) 60%, white 10%);">
-            <div class="flex items-start justify-between">
-              <span class="font-mono text-sm text-foreground">{project.name}</span>
-              {project.github && (
-                <Link href={project.github} external class="font-mono text-xs">github →</Link>
-              )}
+        <section class="flex flex-col gap-4">
+            <SectionHeading id="projects">[projects]</SectionHeading>
+            <div class="flex flex-col gap-3">
+                {
+                    projects.map((project) => (
+                        <div
+                            class="rounded-md p-4 flex flex-col gap-2"
+                            style="background: color-mix(in srgb, var(--color-background) 60%, white 10%);"
+                        >
+                            <div class="flex items-start justify-between">
+                                <span class="font-mono text-sm text-foreground">
+                                    {project.name}
+                                </span>
+                                {project.github && (
+                                    <Link
+                                        href={project.github}
+                                        external
+                                        class="font-mono text-xs"
+                                    >
+                                        github →
+                                    </Link>
+                                )}
+                            </div>
+                            <Body>{project.description}</Body>
+                        </div>
+                    ))
+                }
             </div>
-            <Body>{project.description}</Body>
-          </div>
-        ))}
-      </div>
-    </section>
-
-  </div>
+        </section>
+    </div>
 </BaseLayout>
