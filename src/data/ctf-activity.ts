@@ -22,4 +22,10 @@ export const ctfActivity: DayEntry[] = [
       "solving a few l3ak ctf (ongoing) challenges - no ai which honestly makes it really fun",
     ],
   },
+  {
+    date: "2026-08-03",
+    events: [
+      "upsolved l3ak's subleq scramble rev challenge",
+    ],
+  },
 ];
