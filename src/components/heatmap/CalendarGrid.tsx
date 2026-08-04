@@ -4,6 +4,7 @@ interface Props {
   data: DayEntry[];
   selectedDate: string | null;
   onSelectDay: (day: DayEntry) => void;
+  isMobile: boolean;
 }
 
 const INTENSITY_COLORS: Record<number, string> = {
@@ -150,7 +151,7 @@ function MonthGrid({ year, month, dataMap, maxEvents, selectedDate, onSelectDay,
   );
 }
 
-export default function CalendarGrid({ data, selectedDate, onSelectDay }: Props) {
+export default function CalendarGrid({ data, selectedDate, onSelectDay, isMobile }: Props) {
   const todayStr = getTodayStr();
   const today = new Date();
   const currentYear = today.getFullYear();
@@ -174,25 +175,27 @@ export default function CalendarGrid({ data, selectedDate, onSelectDay }: Props)
   const year2 = currentYear;
 
   return (
-    <div style={{ display: "flex", gap: "2rem" }}>
-      <MonthGrid
-        year={year1}
-        month={month1}
-        dataMap={dataMap}
-        maxEvents={maxEvents}
-        selectedDate={selectedDate}
-        onSelectDay={onSelectDay}
-        todayStr={todayStr}
-      />
-      <MonthGrid
-        year={year2}
-        month={month2}
-        dataMap={dataMap}
-        maxEvents={maxEvents}
-        selectedDate={selectedDate}
-        onSelectDay={onSelectDay}
-        todayStr={todayStr}
-      />
-    </div>
-  );
+    <div style={{ display: "flex", gap: "2rem", flexWrap: "wrap" }}>
+          {!isMobile && (
+            <MonthGrid
+              year={year1}
+              month={month1}
+              dataMap={dataMap}
+              maxEvents={maxEvents}
+              selectedDate={selectedDate}
+              onSelectDay={onSelectDay}
+              todayStr={todayStr}
+            />
+          )}
+          <MonthGrid
+            year={year2}
+            month={month2}
+            dataMap={dataMap}
+            maxEvents={maxEvents}
+            selectedDate={selectedDate}
+            onSelectDay={onSelectDay}
+            todayStr={todayStr}
+          />
+        </div>
+      );
 }
