@@ -1,31 +1,29 @@
 export interface DayEntry {
-  date: string;
-  events: string[];
+    date: string;
+    events: string[];
 }
 
 export const ctfActivity: DayEntry[] = [
-  {
-    date: "2026-07-19",
-    events: [
-      "woke up at 5 am to play ENOWARS (a/d format)... patched a web service and somewhat learned ataka though"
-    ],
-  },
-  {
-    date: "2026-07-30",
-    events: [
-      "upsolved a uoft '26 rev obfuscated flag checker challenge",
-    ],
-  },
-  {
-    date: "2026-07-31",
-    events: [
-      "solving a few l3ak ctf (ongoing) challenges - no ai which honestly makes it really fun",
-    ],
-  },
-  {
-    date: "2026-08-03",
-    events: [
-      "upsolved l3ak's subleq scramble rev challenge",
-    ],
-  },
+    {
+        date: "2026-07-19",
+        events: [
+            "woke up at 5 am to play ENOWARS (a/d format)... patched a web service and somewhat learned ataka though",
+        ],
+    },
+    {
+        date: "2026-07-30",
+        events: ["upsolved a uoft '26 rev obfuscated flag checker challenge"],
+    },
+    {
+        date: "2026-07-31",
+        events: [
+            "solving a few l3ak ctf (ongoing) challenges - no ai which honestly makes it really fun",
+        ],
+    },
+    {
+        date: "2026-08-03",
+        events: [
+            "part 1 of upsolving l3ak's subleq scramble rev challenge (need to go reverse langton's ant now...)",
+        ],
+    },
 ];
