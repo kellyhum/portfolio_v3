@@ -25,5 +25,11 @@ export const ctfActivity: DayEntry[] = [
         events: [
             "part 1 of upsolving l3ak's subleq scramble rev challenge (need to go reverse langton's ant now...)",
         ],
-    },
+  },
+  {
+      date: "2026-08-07",
+      events: [
+          "solo-ing uiuctf (aka probably only going to finish 1-2 rev challs, need to go finish that l3ak upsolve later...)",
+      ],
+  },
 ];
