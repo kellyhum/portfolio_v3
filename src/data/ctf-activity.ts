@@ -36,4 +36,8 @@ export const ctfActivity: DayEntry[] = [
     date: "2026-08-18",
     events: ["pwn college's linux luminarium as a post-final reward"],
   },
+  {
+    date: "2026-08-19",
+    events: ["linux luminarium's comprehending commands module"],
+  },
 ];
