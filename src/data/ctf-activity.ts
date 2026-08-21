@@ -40,4 +40,8 @@ export const ctfActivity: DayEntry[] = [
     date: "2026-08-19",
     events: ["linux luminarium's comprehending commands module"],
   },
+  {
+    date: "2026-08-20",
+    events: ["speedran like 8 modules from linux luminarium"],
+  },
 ];
