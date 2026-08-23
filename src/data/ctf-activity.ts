@@ -44,4 +44,18 @@ export const ctfActivity: DayEntry[] = [
     date: "2026-08-20",
     events: ["speedran like 8 modules from linux luminarium"],
   },
+  {
+    date: "2026-08-21",
+    events: ["linux luminarium cram part 4"],
+  },
+  {
+    date: "2026-08-22",
+    events: ["linux luminarium cram part 5 - finished the dojo!"],
+  },
+  {
+    date: "2026-08-22",
+    events: [
+      "rev eng module in orange belt + browsed some material on computing 101 as a refresher",
+    ],
+  },
 ];
