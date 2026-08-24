@@ -58,4 +58,10 @@ export const ctfActivity: DayEntry[] = [
       "rev eng module in orange belt + browsed some material on computing 101 as a refresher",
     ],
   },
+  {
+    date: "2026-08-24",
+    events: [
+      "more of the rev eng module, feels like i'm understanding struct/offsets more than when i initially learned this in 213...",
+    ],
+  },
 ];
