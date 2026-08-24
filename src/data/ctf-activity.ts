@@ -53,7 +53,7 @@ export const ctfActivity: DayEntry[] = [
     events: ["linux luminarium cram part 5 - finished the dojo!"],
   },
   {
-    date: "2026-08-22",
+    date: "2026-08-23",
     events: [
       "rev eng module in orange belt + browsed some material on computing 101 as a refresher",
     ],
