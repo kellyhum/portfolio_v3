@@ -1,17 +1,17 @@
 ---
-import BaseLayout from "../layouts/Base.astro";
 import Link from "../components/Link.astro";
 import SocialLinks from "../components/SocialLinks.astro";
+import BaseLayout from "../layouts/Base.astro";
 
-import SectionHeading from "../components/typography/SectionHeading.astro";
-import Body from "../components/typography/Body.astro";
 import CTFHeatmap from "../components/CTFHeatmap";
+import Body from "../components/typography/Body.astro";
+import SectionHeading from "../components/typography/SectionHeading.astro";
 
 import { getCollection } from "astro:content";
 
-import { siteData } from "../data/site";
-import { projects } from "../data/projects";
 import { ctfActivity } from "../data/ctf-activity";
+import { projects } from "../data/projects";
+import { siteData } from "../data/site";
 
 const posts = await getCollection("blog");
 const sortedPosts = posts.sort(
@@ -27,8 +27,8 @@ const sortedPosts = posts.sort(
                     href="https://www.ubc.ca/"
                     variant="inline"
                     external>UBC</Link
-                >, interested in security engineering, software/product, and
-                vulnerability research.
+                >, interested in building elegant software and products that are
+                equally as secure.
 
                 <br />
                 <br />
@@ -38,8 +38,9 @@ const sortedPosts = posts.sort(
                     variant="inline"
                     external>1Password</Link
                 >
-                , currently researching defenses for OT cybersecurity network DoS
-                attacks under Professor Aastha Mehta, broadly part of the <Link
+                , and just finished a summer researching defenses for OT cybersecurity
+                network DoS attacks under Professor Aastha Mehta, broadly part of
+                the <Link
                     href="https://systopia.cs.ubc.ca/"
                     variant="inline"
                     external>Systopia Lab</Link
