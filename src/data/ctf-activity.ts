@@ -64,4 +64,10 @@ export const ctfActivity: DayEntry[] = [
       "more of the rev eng module, feels like i'm understanding struct/offsets more than when i initially learned this in 213...",
     ],
   },
+  {
+    date: "2026-08-25",
+    events: [
+      "only did 2 challs today, but was the first pwn college chall where i actually had to use pwndbg, forgot how fun dynamic analysis is",
+    ],
+  },
 ];
