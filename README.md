@@ -1,8 +1,6 @@
 # portfolio
 
-claude opus 5.5 high + a bunch of design iterations
-
-unfortunately vibe coded as much is nowadays
+claude opus 5.5 high + the impeccable skill + a bunch of design iterations
 
 files to update for data:
 
