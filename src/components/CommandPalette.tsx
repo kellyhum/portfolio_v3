@@ -4,8 +4,8 @@ type PostItem = { title: string; href: string; tag?: string };
 
 type Props = {
     posts: PostItem[];
-    email: string;
     repo?: string;
+    linkedin?: string;
 };
 
 type Item = {
@@ -37,12 +37,15 @@ const go = (href: string) => {
     window.location.href = href;
 };
 
-export default function CommandPalette({ posts, email, repo }: Props) {
+const openTab = (href: string) => {
+    window.open(href, "_blank", "noopener");
+};
+
+export default function CommandPalette({ posts, repo, linkedin }: Props) {
     const [open, setOpen] = useState(false);
     const [help, setHelp] = useState(false);
     const [q, setQ] = useState("");
     const [sel, setSel] = useState(0);
-    const [copied, setCopied] = useState(false);
     const input = useRef<HTMLInputElement>(null);
     const lastFocus = useRef<Element | null>(null);
 
@@ -98,36 +101,25 @@ export default function CommandPalette({ posts, email, repo }: Props) {
                 key: "↵",
                 run: () => go(p.href),
             })),
-            {
-                id: "email",
-                group: "actions",
-                label: copied ? "copied!" : "copy email",
-                hint: email,
-                run: () => {
-                    navigator.clipboard?.writeText(email).then(() => {
-                        setCopied(true);
-                        setTimeout(() => {
-                            setCopied(false);
-                            hide();
-                        }, 900);
-                    });
-                },
-            },
-            {
-                id: "rss",
-                group: "actions",
-                label: "rss feed",
-                hint: "/rss.xml",
-                run: () => go("/rss.xml"),
-            },
             ...(repo
                 ? [
                       {
-                          id: "src",
+                          id: "github",
                           group: "actions",
-                          label: "view source",
+                          label: "view github",
                           hint: "github",
-                          run: () => window.open(repo, "_blank"),
+                          run: () => openTab(repo),
+                      },
+                  ]
+                : []),
+            ...(linkedin
+                ? [
+                      {
+                          id: "linkedin",
+                          group: "actions",
+                          label: "view linkedin",
+                          hint: "linkedin",
+                          run: () => openTab(linkedin),
                       },
                   ]
                 : []),
@@ -136,7 +128,7 @@ export default function CommandPalette({ posts, email, repo }: Props) {
         return all.filter((i) =>
             `${i.label} ${i.group} ${i.hint ?? ""}`.toLowerCase().includes(ql),
         );
-    }, [q, posts, email, repo, copied, hide]);
+    }, [q, posts, repo, linkedin]);
 
     useEffect(() => setSel(0), [q]);
 

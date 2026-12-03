@@ -10,6 +10,7 @@ export const site = {
     email: "you@example.com",
     repo: "https://github.com/kellyhum",
     repoBranch: "main",
+    linkedin: "http://linkedin.com/in/kellyhum",
 
     topBar: "light" as "light" | "dark",
     bootLabel: true,
