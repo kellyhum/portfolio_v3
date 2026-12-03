@@ -1,0 +1,11 @@
+---
+type Props = { mode?: string; path: string };
+const { mode = 'NORMAL', path } = Astro.props;
+---
+
+<footer class="bar flex flex-wrap items-stretch bg-bar font-mono text-xs text-bar-fg">
+  <span id="sb-mode" class="flex items-center bg-accent px-3 py-[7px] tracking-[0.06em] text-white">{mode}</span>
+  <span class="flex items-center border-r border-dotted border-bar-rule px-3 py-[7px]">{path}</span>
+  <span id="sb-status" class="bar-cell grow"><slot name="status" /></span>
+  <slot />
+</footer>

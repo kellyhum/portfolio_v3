@@ -1,0 +1,9 @@
+---
+import type { Org } from '../data/experience';
+type Props = { org: Org };
+const { org } = Astro.props;
+---
+
+<a class="co" href={org.url} target="_blank" rel="noopener"
+  ><span class="co-logo" aria-hidden="true">{org.logo ? <img src={org.logo} alt="" /> : org.name.replace(/[^\p{L}\p{N}]/gu, '').charAt(0).toUpperCase()}</span>{org.name}</a
+>

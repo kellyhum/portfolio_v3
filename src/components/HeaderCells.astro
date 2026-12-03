@@ -1,0 +1,33 @@
+---
+import Clock from './Clock.tsx';
+import Arrow from './Arrow.astro';
+import { site, links } from '../data/site';
+---
+
+<header class="flex flex-wrap border-b border-dotted border-rule">
+  <div class="flex grow-[3] basis-[460px] flex-col justify-end border-dotted border-rule pb-2 pt-7 pr-8 sm:border-r sm:py-9 sm:pt-10">
+    <h1 class="m-0 text-[22px] font-medium leading-tight tracking-[-0.01em]">{site.name}</h1>
+  </div>
+  <div class="flex grow basis-[220px] flex-col gap-1.5 border-dotted border-rule py-5 font-mono text-xs sm:border-r sm:px-6 sm:py-9 sm:pt-10">
+    <span class="mb-2 text-muted">based in</span>
+    <span>{site.city}, {site.country}</span>
+    <Clock client:load timeZone={site.timeZone} suffix=" local" className="text-muted" />
+  </div>
+  <div class="flex grow basis-[220px] flex-col gap-1.5 pb-7 pt-5 font-mono text-xs sm:pl-6 sm:py-9 sm:pt-10">
+    <span class="mb-2 text-muted">elsewhere</span>
+    {
+      links.map((l) => (
+        <a
+          href={l.href}
+          download={l.download || undefined}
+          target={l.href.startsWith('http') ? '_blank' : undefined}
+          rel={l.href.startsWith('http') ? 'noopener' : undefined}
+          class="flex items-center justify-between"
+        >
+          {l.label}
+          <Arrow dir={l.download ? 'down' : 'out'} />
+        </a>
+      ))
+    }
+  </div>
+</header>

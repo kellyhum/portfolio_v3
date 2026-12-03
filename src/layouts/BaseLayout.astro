@@ -1,0 +1,47 @@
+---
+import '@fontsource/schibsted-grotesk/400.css';
+import '@fontsource/schibsted-grotesk/500.css';
+import '@fontsource/fragment-mono/400.css';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '../styles/global.css';
+
+import CommandPalette from '../components/CommandPalette.tsx';
+import { site } from '../data/site';
+import { getPosts } from '../lib/posts';
+
+type Props = { title?: string; description?: string };
+const { title = site.title, description = site.description } = Astro.props;
+
+const posts = (await getPosts()).map((p) => ({
+  title: p.data.title,
+  href: `/blog/${p.id}/`,
+  tag: p.data.tags[0],
+}));
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} · writing`} href="/rss.xml" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body class="m-0 bg-paper text-ink">
+    <div class="flex min-h-screen flex-col">
+      <slot name="top" />
+      <main class="mx-auto box-border w-full max-w-[1200px] grow px-5 sm:px-8">
+        <slot />
+      </main>
+      <slot name="bottom" />
+    </div>
+    <CommandPalette client:load posts={posts} email={site.email} repo={site.repo || undefined} />
+  </body>
+</html>
