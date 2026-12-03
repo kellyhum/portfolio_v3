@@ -1,0 +1,25 @@
+---
+import { fullDate, type PostSummary } from '../lib/posts';
+type Props = { posts: PostSummary[] };
+const { posts } = Astro.props;
+---
+
+<div class="pb-9 pt-2 sm:pt-6">
+  {
+    posts.map((p) => (
+      <a
+        href={p.href}
+        class="row -ml-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-dotted border-rule-soft py-3.5 pl-3 pr-0 transition-colors last-of-type:border-b-0"
+      >
+        <span class="shrink-0 basis-24 font-mono text-xs text-muted tabular-nums">{fullDate(p.date)}</span>
+        <span class="row-title shrink text-base font-medium">{p.title}</span>
+        <span aria-hidden="true" class="-translate-y-1 grow basis-10 border-b border-dotted border-rule max-sm:hidden" />
+        <span class="font-mono text-xs text-muted">
+          {p.tags[0] ? `${p.tags[0]} · ` : ''}
+          {p.minutes}
+        </span>
+      </a>
+    ))
+  }
+  {posts.length === 0 && <p class="m-0 py-4 font-mono text-xs text-muted">nothing here yet.</p>}
+</div>

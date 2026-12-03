@@ -1,29 +1,46 @@
 ---
-import Base from "../../layouts/Base.astro";
-import SectionHeading from "../../components/typography/SectionHeading.astro";
-import TagFilter from "../../components/TagFilter";
-import { getCollection } from "astro:content";
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import StatusBar from '../../components/StatusBar.astro';
+import WritingIndex from '../../components/WritingIndex.tsx';
+import { site } from '../../data/site';
+import { getPostSummaries, shortDate } from '../../lib/posts';
 
-const posts = (await getCollection("blog")).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
-
-const allTags = [...new Set(posts.flatMap((p) => p.data.tags))];
-
-const serialized = posts.map((p) => ({
-    id: p.id,
-    title: p.data.title,
-    description: p.data.description,
-    date: p.data.pubDate.toLocaleDateString("en-US", {
-        month: "short",
-        year: "numeric",
-    }),
-    tags: p.data.tags,
+const posts = (await getPostSummaries()).map((p) => ({
+  id: p.id,
+  href: p.href,
+  title: p.title,
+  description: p.description,
+  tags: p.tags,
+  year: String(p.date.getUTCFullYear()),
+  date: shortDate(p.date),
+  minutes: p.minutes,
 }));
 ---
 
-<Base title="Blog" description="CTF writeups and thoughts">
-    <div class="flex flex-col gap-8">
-        <TagFilter posts={serialized} allTags={allTags} client:load />
-    </div>
-</Base>
+<BaseLayout title={`writing · ${site.name}`}>
+  <Nav
+    slot="top"
+    path="~/index/blog"
+    items={[
+      { label: 'home', href: '/', key: 'h' },
+      { label: 'writing', href: '/blog/', key: 'w', current: true },
+      { label: 'projects', href: '/#projects', key: 'p' },
+      { label: 'rss', href: '/rss.xml' },
+    ]}
+  />
+
+  <WritingIndex client:load posts={posts} />
+  <div class="h-12"></div>
+
+  <StatusBar slot="bottom" path="~/index/blog">
+    <Fragment slot="status">all posts</Fragment>
+    <span class="bar-cell gap-1.5">
+      <span class="kbd kbd-dark">j</span><span class="kbd kbd-dark">k</span>move
+      <span class="kbd kbd-dark">↵</span>open
+    </span>
+    <a href="/" class="bar-cell border-l border-dotted border-bar-rule text-bar-fg">
+      <span class="kbd kbd-dark">h</span>back home
+    </a>
+  </StatusBar>
+</BaseLayout>

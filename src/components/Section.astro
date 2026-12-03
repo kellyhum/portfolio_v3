@@ -1,0 +1,14 @@
+---
+type Props = { id: string; label: string; last?: boolean };
+const { id, label, last = false } = Astro.props;
+---
+
+<section id={id} class:list={['flex flex-wrap', !last && 'border-b border-dotted border-rule']}>
+  <div class="flex shrink-0 basis-[200px] flex-col gap-1.5 pb-0 pt-7 sm:pb-4 sm:pt-9">
+    <h2 class="m-0 text-[15px] font-medium">{label}</h2>
+    <slot name="aside" />
+  </div>
+  <div class="min-w-0 shrink grow-[999] basis-[560px]">
+    <slot />
+  </div>
+</section>

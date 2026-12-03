@@ -1,11 +1,21 @@
-export const siteData = {
+export const site = {
     name: "Kelly Hum",
-    description:
-        "Hi! I'm Kelly - UBC 4th year CS student and CTF player with Maple Bacon.",
+    title: "Kelly Hum",
+    description: "UBC CS student exploring software, security, CTFs",
+
+    city: "Toronto",
+    country: "Canada",
+    timeZone: "America/Toronto",
+
+    email: "you@example.com",
+    repo: "https://github.com/kellyhum",
+    repoBranch: "main",
+
+    topBar: "light" as "light" | "dark",
+    bootLabel: true,
 };
 
-export const siteLinks = [
-    { href: "#about", label: "about" },
-    { href: "#projects", label: "project" },
-    { href: "/blog", label: "blog" },
+export const links: { label: string; href: string; download?: boolean }[] = [
+    { label: "github", href: "https://github.com/kellyhum" },
+    { label: "linkedin", href: "http://linkedin.com/in/kellyhum" },
 ];

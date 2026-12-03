@@ -1,0 +1,41 @@
+---
+import CompanyLink from './CompanyLink.astro';
+import { intro, timeline } from '../data/experience';
+---
+
+<div class="flex flex-wrap">
+  <div class="min-w-0 flex-1 basis-[300px] pb-6 pt-3 sm:pb-8 sm:pr-10 sm:pt-[35px] text-base leading-[1.75] text-body [text-wrap:pretty]">
+    {intro.map((line, i) => <p class:list={['m-0', i < intro.length - 1 && 'mb-3']}>{line}</p>)}
+  </div>
+  <div class="min-w-0 flex-1 basis-[340px] pb-8 pt-1 sm:pt-[37px]">
+    <ol
+      aria-label="Experience"
+      class="m-0 ml-[3px] flex list-none flex-col gap-2.5 border-l border-dotted border-rule py-0 pl-[22px] pr-0 text-[15px] leading-[1.55] text-body"
+    >
+      {
+        timeline.map((r) => (
+          <li class="relative flex flex-wrap justify-between gap-x-4">
+            <span
+              aria-hidden="true"
+              class:list={[
+                'absolute -left-[27px] top-2 box-border size-[7px] rounded-full',
+                r.current ? 'bg-accent' : 'border border-rule-strong bg-paper',
+              ]}
+            />
+            <span>
+              {r.role}
+              {r.org && (
+                <>
+                  {' '}
+                  {r.joiner ?? 'at'} <CompanyLink org={r.org} />
+                </>
+              )}
+            </span>
+            <span class="font-mono text-xs text-muted">{r.date}</span>
+            {r.detail && <span class="basis-full text-muted">↳ {r.detail}</span>}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</div>
