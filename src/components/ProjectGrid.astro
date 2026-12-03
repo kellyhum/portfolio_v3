@@ -5,7 +5,7 @@ type Props = { projects: Project[] };
 const { projects } = Astro.props;
 ---
 
-<div class="pb-14 pt-4 sm:pt-9">
+<div class="pb-14 pt-4 md:pt-9">
   <div class="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] border-l border-t border-dotted border-rule">
     {
       projects.map((p) => (

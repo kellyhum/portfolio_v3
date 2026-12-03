@@ -101,17 +101,17 @@ export default function WritingIndex({ posts }: { posts: IndexPost[] }) {
 
       <div ref={list}>
         {years.map((y) => (
-          <section key={y.year} className="flex flex-wrap border-b border-dotted border-rule last:border-b-0">
-            <div className="shrink-0 basis-[200px] pb-2.5 pt-[26px]">
+          <section key={y.year} className="flex flex-col border-b border-dotted border-rule last:border-b-0 md:flex-row">
+            <div className="shrink-0 pt-6 md:basis-[200px] md:pb-2.5 md:pt-[26px]">
               <h2 className="m-0 font-mono text-xs font-normal text-muted">{y.year}</h2>
             </div>
-            <div className="min-w-0 shrink grow-[999] basis-[560px] pb-[22px] pt-2.5">
+            <div className="min-w-0 flex-1 pb-[22px] pt-1 md:pt-2.5">
               {y.posts.map((p) => (
                 <a
                   key={p.id}
                   href={p.href}
                   data-row
-                  className="row -ml-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-dotted border-rule-soft py-4 pl-3 pr-0 transition-colors"
+                  className="row -ml-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-dotted border-rule-soft py-4 pl-3 pr-0 transition-colors last-of-type:border-b-0"
                 >
                   <span className="shrink-0 basis-16 font-mono text-xs text-muted tabular-nums">{p.date}</span>
                   <span className="flex min-w-0 flex-1 basis-[360px] flex-col gap-1">

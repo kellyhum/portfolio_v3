@@ -4,16 +4,22 @@ import Arrow from './Arrow.astro';
 import { site, links } from '../data/site';
 ---
 
-<header class="flex flex-wrap border-b border-dotted border-rule">
-  <div class="flex grow-[3] basis-[460px] flex-col justify-end border-dotted border-rule pb-2 pt-7 pr-8 sm:border-r sm:py-9 sm:pt-10">
+<header class="grid grid-cols-1 border-b border-dotted border-rule sm:grid-cols-2 lg:grid-cols-[3fr_1fr_1fr]">
+  <div
+    class="flex flex-col justify-end border-b border-dotted border-rule pb-6 pt-7 sm:col-span-2 sm:pb-8 sm:pt-10 lg:col-span-1 lg:border-b-0 lg:border-r lg:py-10 lg:pr-8"
+  >
     <h1 class="m-0 text-[22px] font-medium leading-tight tracking-[-0.01em]">{site.name}</h1>
   </div>
-  <div class="flex grow basis-[220px] flex-col gap-1.5 border-dotted border-rule py-5 font-mono text-xs sm:border-r sm:px-6 sm:py-9 sm:pt-10">
+
+  <div
+    class="flex flex-col gap-1.5 border-b border-dotted border-rule py-5 font-mono text-xs sm:border-b-0 sm:border-r sm:py-8 sm:pr-6 lg:px-6 lg:py-10"
+  >
     <span class="mb-2 text-muted">based in</span>
     <span>{site.city}, {site.country}</span>
     <Clock client:load timeZone={site.timeZone} suffix=" local" className="text-muted" />
   </div>
-  <div class="flex grow basis-[220px] flex-col gap-1.5 pb-7 pt-5 font-mono text-xs sm:pl-6 sm:py-9 sm:pt-10">
+
+  <div class="flex flex-col gap-1.5 pb-7 pt-5 font-mono text-xs sm:py-8 sm:pl-6 lg:py-10">
     <span class="mb-2 text-muted">elsewhere</span>
     {
       links.map((l) => (

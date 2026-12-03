@@ -35,13 +35,13 @@ const minutes = shortMinutes(fm.minutesRead);
     ]}
   />
 
-  <header class="flex flex-wrap border-b border-dotted border-rule">
-    <div class="flex shrink-0 basis-[200px] flex-col gap-1.5 pb-5 pt-12 font-mono text-xs text-muted">
+  <header class="flex flex-col border-b border-dotted border-rule md:flex-row">
+    <div class="flex shrink-0 flex-col gap-1.5 pt-10 font-mono text-xs text-muted md:basis-[200px] md:pb-5 md:pt-12">
       <time datetime={post.data.pubDate.toISOString()} class="tabular-nums">{fullDate(post.data.pubDate)}</time>
       <span>{minutes} read</span>
       {post.data.tags.length > 0 && <span class="text-ink">{post.data.tags.map((t) => `#${t}`).join(' ')}</span>}
     </div>
-    <div class="min-w-0 shrink grow-[999] basis-[560px] pb-10 pt-11">
+    <div class="min-w-0 flex-1 pb-10 pt-5 md:pt-11">
       <h1 class="m-0 max-w-[22ch] text-[32px] font-medium leading-[1.2] tracking-[-0.015em] [text-wrap:balance]">
         {post.data.title}
       </h1>
@@ -86,17 +86,17 @@ const minutes = shortMinutes(fm.minutesRead);
 
   {
     (older || newer) && (
-      <nav aria-label="More posts" class="flex flex-wrap border-t border-dotted border-rule">
+      <nav aria-label="More posts" class="grid grid-cols-1 border-t border-dotted border-rule sm:grid-cols-2">
         {older ? (
-          <a href={`/blog/${older.id}/`} data-hotkey="ArrowLeft" class:list={['flex flex-1 basis-[300px] flex-col gap-1.5 border-dotted border-rule py-6 pr-6', newer && 'sm:border-r']}>
+          <a href={`/blog/${older.id}/`} data-hotkey="ArrowLeft" class:list={['flex flex-col gap-1.5 border-dotted border-rule py-6 sm:pr-6', newer && 'border-b sm:border-b-0 sm:border-r']}>
             <span class="flex items-center gap-2 font-mono text-xs text-muted"><span class="kbd">←</span>previous</span>
             <span class="text-base font-medium">{older.data.title}</span>
           </a>
         ) : (
-          <span class="flex-1 basis-[300px]" />
+          <span class="max-sm:hidden" />
         )}
         {newer && (
-          <a href={`/blog/${newer.id}/`} data-hotkey="ArrowRight" class="flex flex-1 basis-[300px] flex-col items-end gap-1.5 py-6 pl-6 text-right">
+          <a href={`/blog/${newer.id}/`} data-hotkey="ArrowRight" class="flex flex-col items-end gap-1.5 py-6 text-right sm:pl-6">
             <span class="flex items-center gap-2 font-mono text-xs text-muted">next<span class="kbd">→</span></span>
             <span class="text-base font-medium">{newer.data.title}</span>
           </a>
