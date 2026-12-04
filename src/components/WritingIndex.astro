@@ -1,0 +1,175 @@
+---
+export type IndexPost = {
+  id: string;
+  href: string;
+  title: string;
+  description: string;
+  tags: string[];
+  year: string;
+  date: string;
+  minutes: string;
+};
+
+type Props = { posts: IndexPost[] };
+const { posts } = Astro.props;
+
+const count = new Map<string, number>();
+posts.forEach((p) => p.tags.forEach((t) => count.set(t, (count.get(t) ?? 0) + 1)));
+const tags = ['all', ...[...count.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)];
+
+const years = [...new Set(posts.map((p) => p.year))].map((year) => ({
+  year,
+  posts: posts.filter((p) => p.year === year),
+}));
+
+const on = 'text-ink underline decoration-accent underline-offset-[6px]';
+const off = 'text-muted hover:text-ink';
+---
+
+<header class="flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-dotted border-rule pb-5 pt-7">
+  <h1 class="m-0 shrink-0 basis-[168px] text-[22px] font-medium tracking-[-0.01em]">writing</h1>
+  <div role="group" aria-label="Filter by tag" class="flex grow flex-wrap items-center gap-x-[22px] font-mono text-xs">
+    {
+      tags.map((t) => (
+        <button
+          type="button"
+          data-tag={t}
+          aria-pressed={t === 'all' ? 'true' : 'false'}
+          class:list={['min-h-11 cursor-pointer border-0 bg-transparent p-0', t === 'all' ? on : off]}
+        >
+          {t}
+        </button>
+      ))
+    }
+  </div>
+  <label class="flex h-11 w-[280px] max-w-full items-center gap-2.5 border border-dotted border-rule-strong bg-paper-raised px-3 font-mono text-[13px]">
+    <span class="text-accent">›</span>
+    <input
+      type="search"
+      data-search-input
+      aria-label="Search posts"
+      placeholder="search posts"
+      class="min-w-0 flex-1 border-0 bg-transparent text-ink outline-none placeholder:text-muted"
+    />
+    <span class="kbd">/</span>
+  </label>
+</header>
+
+<div data-post-list>
+  {
+    years.map((y) => (
+      <section data-year class="flex flex-col border-b border-dotted border-rule last:border-b-0 md:flex-row">
+        <div class="shrink-0 pt-6 md:basis-[200px] md:pb-2.5 md:pt-[26px]">
+          <h2 class="m-0 font-mono text-xs font-normal text-muted">{y.year}</h2>
+        </div>
+        <div class="min-w-0 flex-1 pb-[22px] pt-1 md:pt-2.5">
+          {y.posts.map((p) => (
+            <a
+              href={p.href}
+              data-row
+              data-tags={p.tags.join(' ')}
+              data-text={`${p.title} ${p.description} ${p.tags.join(' ')}`.toLowerCase()}
+              class="row -ml-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-dotted border-rule-soft py-4 pl-3 pr-0 transition-colors last-of-type:border-b-0"
+            >
+              <span class="shrink-0 basis-16 font-mono text-xs text-muted tabular-nums">{p.date}</span>
+              <span class="flex min-w-0 flex-1 basis-[360px] flex-col gap-1">
+                <span class="row-title text-base font-medium">{p.title}</span>
+                {p.description && <span class="font-serif text-base leading-[1.45] text-sub">{p.description}</span>}
+              </span>
+              <span class="font-mono text-xs text-muted">
+                {p.tags[0] ? `${p.tags[0]} · ` : ''}
+                {p.minutes}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+  <p data-empty hidden class="m-0 py-12 font-mono text-[13px] text-muted">
+    no posts match “<span data-empty-query></span>”. press <span class="kbd">esc</span> to clear
+  </p>
+</div>
+
+<script>
+  const ON = ['text-ink', 'underline', 'decoration-accent', 'underline-offset-[6px]'];
+  const OFF = ['text-muted', 'hover:text-ink'];
+
+  const list = document.querySelector<HTMLElement>('[data-post-list]');
+  const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-tag]')];
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-year]')];
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const emptyQuery = document.querySelector<HTMLElement>('[data-empty-query]');
+  const mode = document.getElementById('sb-mode');
+  const status = document.getElementById('sb-status');
+
+  let tag = 'all';
+
+  const apply = () => {
+    const raw = input?.value ?? '';
+    const q = raw.trim().toLowerCase();
+    let hits = 0;
+    let lastSection: HTMLElement | null = null;
+
+    sections.forEach((section) => {
+      const rows = [...section.querySelectorAll<HTMLElement>('[data-row]')];
+      let lastRow: HTMLElement | null = null;
+      rows.forEach((row) => {
+        const show =
+          (tag === 'all' || (row.dataset.tags ?? '').split(' ').includes(tag)) && (!q || (row.dataset.text ?? '').includes(q));
+        row.hidden = !show;
+        row.classList.remove('border-b-0');
+        if (show) {
+          hits++;
+          lastRow = row;
+        }
+      });
+      (lastRow as HTMLElement | null)?.classList.add('border-b-0');
+      section.hidden = !lastRow;
+      section.classList.remove('border-b-0');
+      if (lastRow) lastSection = section;
+    });
+    (lastSection as HTMLElement | null)?.classList.add('border-b-0');
+
+    if (empty) empty.hidden = hits > 0;
+    if (emptyQuery) emptyQuery.textContent = raw;
+    if (mode) mode.textContent = q ? 'SEARCH' : 'NORMAL';
+    if (status) status.textContent = q ? `${hits} matching “${raw}”` : tag === 'all' ? 'all posts' : tag;
+  };
+
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      tag = btn.dataset.tag!;
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.remove(...(active ? OFF : ON));
+        b.classList.add(...(active ? ON : OFF));
+      });
+      apply();
+    }),
+  );
+
+  input?.addEventListener('input', apply);
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      input.value = '';
+      input.blur();
+      apply();
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target as HTMLElement;
+    if (/^(INPUT|TEXTAREA)$/.test(t.tagName) || t.isContentEditable) return;
+    if (e.key !== 'j' && e.key !== 'k') return;
+    const rows = [...(list?.querySelectorAll<HTMLAnchorElement>('a[data-row]:not([hidden])') ?? [])];
+    if (!rows.length) return;
+    e.preventDefault();
+    const i = rows.indexOf(document.activeElement as HTMLAnchorElement);
+    const next = e.key === 'j' ? Math.min(rows.length - 1, i + 1) : Math.max(0, i - 1);
+    rows[i === -1 ? 0 : next].focus();
+  });
+</script>

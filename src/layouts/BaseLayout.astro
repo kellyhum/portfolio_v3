@@ -6,7 +6,7 @@ import '@fontsource-variable/newsreader';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import '../styles/global.css';
 
-import CommandPalette from '../components/CommandPalette.tsx';
+import CommandPalette from '../components/CommandPalette.astro';
 import { site } from '../data/site';
 import { getPosts } from '../lib/posts';
 
@@ -29,7 +29,6 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
-    <link rel="alternate" type="application/rss+xml" title={`${site.name} · writing`} href="/rss.xml" />
     <meta name="theme-color" content="#f6f5f1" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -37,11 +36,11 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
   <body class="m-0 bg-paper text-ink">
     <div class="flex min-h-screen flex-col">
       <slot name="top" />
-      <main class="mx-auto box-border w-full max-w-300 grow px-5 sm:px-8">
+      <main class="mx-auto box-border w-full max-w-[1200px] grow px-5 sm:px-8">
         <slot />
       </main>
       <slot name="bottom" />
     </div>
-    <CommandPalette client:load posts={posts} repo={site.repo || undefined} linkedin={site.linkedin || undefined} />
+    <CommandPalette posts={posts} repo={site.repo || undefined} linkedin={site.linkedin || undefined} />
   </body>
 </html>

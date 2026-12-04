@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Nav from '../../components/Nav.astro';
 import StatusBar from '../../components/StatusBar.astro';
-import WritingIndex from '../../components/WritingIndex.tsx';
+import WritingIndex from '../../components/WritingIndex.astro';
 import { site } from '../../data/site';
 import { getPostSummaries, shortDate } from '../../lib/posts';
 
@@ -26,11 +26,10 @@ const posts = (await getPostSummaries()).map((p) => ({
       { label: 'home', href: '/', key: 'h' },
       { label: 'writing', href: '/blog/', key: 'w', current: true },
       { label: 'projects', href: '/#projects', key: 'p' },
-      { label: 'rss', href: '/rss.xml' },
     ]}
   />
 
-  <WritingIndex client:load posts={posts} />
+  <WritingIndex posts={posts} />
   <div class="h-12"></div>
 
   <StatusBar slot="bottom" path="~/index/blog">

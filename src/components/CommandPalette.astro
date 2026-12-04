@@ -1,0 +1,255 @@
+---
+type PostItem = { title: string; href: string; tag?: string };
+type Props = { posts: PostItem[]; repo?: string; linkedin?: string };
+const { posts, repo, linkedin } = Astro.props;
+
+type Item = { group: string; label: string; href: string; hint?: string; key?: string; external?: boolean; extra?: boolean };
+
+const items: Item[] = [
+  { group: 'go to', label: 'home', href: '/', key: 'h' },
+  { group: 'go to', label: 'intro', href: '/#intro', key: 'i' },
+  { group: 'go to', label: 'writing', href: '/blog/', key: 'w' },
+  { group: 'go to', label: 'projects', href: '/#projects', key: 'p' },
+  ...posts.map((p, i) => ({ group: 'posts', label: p.title, href: p.href, hint: p.tag, key: '↵', extra: i >= 5 })),
+  ...(repo ? [{ group: 'actions', label: 'view github', href: repo, hint: 'github', external: true }] : []),
+  ...(linkedin ? [{ group: 'actions', label: 'view linkedin', href: linkedin, hint: 'linkedin', external: true }] : []),
+];
+const groups = [...new Set(items.map((i) => i.group))];
+
+const shortcuts: [string, string][] = [
+  ['i', 'intro'],
+  ['w', 'writing'],
+  ['p', 'projects'],
+  ['h', 'home'],
+  ['/', 'search'],
+  ['?', 'this list'],
+  ['j k', 'move through posts'],
+  ['← →', 'previous / next post'],
+  ['t', 'back to top'],
+  ['esc', 'back to all posts'],
+];
+---
+
+<div data-palette hidden class="fixed inset-0 z-50 flex items-start justify-center bg-ink/20 px-4 pt-[14vh]">
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-label="Command palette"
+    data-panel
+    class="flex max-h-[70vh] w-full max-w-140 flex-col overflow-hidden rounded-md border border-key bg-paper-raised shadow-[0_2px_6px_rgba(21,21,21,.05),0_24px_48px_-16px_rgba(21,21,21,.22)]"
+  >
+    <div data-view="search" class="flex min-h-0 flex-col">
+      <label class="flex h-13 shrink-0 items-center gap-3 border-b border-dotted border-rule px-4 font-mono text-sm">
+        <span class="text-accent">›</span>
+        <input
+          data-palette-input
+          placeholder="go to, search posts, run…"
+          aria-label="Type a command or search"
+          aria-controls="palette-list"
+          class="min-w-0 flex-1 border-0 bg-transparent text-ink outline-none placeholder:text-muted"
+        />
+        <span class="kbd">esc</span>
+      </label>
+      <div id="palette-list" role="listbox" class="overflow-y-auto py-1.5">
+        {
+          groups.map((g) => (
+            <>
+              <div data-group-header={g} class="px-4 pb-1 pt-2.5 font-mono text-[11px] text-muted">
+                {g}
+              </div>
+              {items
+                .filter((it) => it.group === g)
+                .map((it) => (
+                  <a
+                    href={it.href}
+                    role="option"
+                    aria-selected="false"
+                    data-item
+                    data-group={g}
+                    data-extra={it.extra ? '' : undefined}
+                    data-text={`${it.label} ${g} ${it.hint ?? ''}`.toLowerCase()}
+                    target={it.external ? '_blank' : undefined}
+                    rel={it.external ? 'noopener' : undefined}
+                    hidden={it.extra}
+                    class="flex h-9.5 w-full items-center gap-3 px-4 text-left text-ink hover:text-accent"
+                  >
+                    <span class="flex-1 truncate text-[15px]">{it.label}</span>
+                    {it.hint && <span class="font-mono text-xs text-muted">{it.hint}</span>}
+                    {it.key && <span class="kbd">{it.key}</span>}
+                  </a>
+                ))}
+            </>
+          ))
+        }
+        <p data-palette-empty hidden class="px-4 py-5 font-mono text-xs text-muted">
+          nothing for “<span data-palette-query></span>”
+        </p>
+      </div>
+    </div>
+
+    <div data-view="help" hidden>
+      <div class="flex h-13 items-center justify-between border-b border-dotted border-rule px-4 font-mono text-sm">
+        <span>shortcuts</span>
+        <span class="kbd">esc</span>
+      </div>
+      <ul class="m-0 list-none py-2 pl-0">
+        {
+          shortcuts.map(([k, label]) => (
+            <li class="flex h-9 items-center justify-between px-4 text-[15px]">
+              <span>{label}</span>
+              <span class="flex gap-1">
+                {k.split(' ').map((part) => (
+                  <span class="kbd">{part}</span>
+                ))}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="flex h-9.5 shrink-0 items-center gap-4.5 border-t border-dotted border-rule px-4 font-mono text-[11px] text-muted">
+      <span data-foot="search" class="flex items-center gap-4.5">
+        <span class="flex items-center gap-1.5"><span class="kbd">↑</span><span class="kbd">↓</span>move</span>
+        <span class="flex items-center gap-1.5"><span class="kbd">↵</span>open</span>
+      </span>
+      <span data-foot="help" hidden>press <span class="kbd">/</span> to search</span>
+      <span class="ml-auto">~/index</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-palette]')!;
+  const panel = root.querySelector<HTMLElement>('[data-panel]')!;
+  const input = root.querySelector<HTMLInputElement>('[data-palette-input]')!;
+  const searchView = root.querySelector<HTMLElement>('[data-view="search"]')!;
+  const helpView = root.querySelector<HTMLElement>('[data-view="help"]')!;
+  const footSearch = root.querySelector<HTMLElement>('[data-foot="search"]')!;
+  const footHelp = root.querySelector<HTMLElement>('[data-foot="help"]')!;
+  const empty = root.querySelector<HTMLElement>('[data-palette-empty]')!;
+  const emptyQuery = root.querySelector<HTMLElement>('[data-palette-query]')!;
+  const items = [...root.querySelectorAll<HTMLAnchorElement>('[data-item]')];
+  const headers = [...root.querySelectorAll<HTMLElement>('[data-group-header]')];
+  items.forEach((el, i) => (el.id = `pal-${i}`));
+
+  let open = false;
+  let help = false;
+  let sel = 0;
+  let lastFocus: Element | null = null;
+
+  const visible = () => items.filter((el) => !el.hidden);
+
+  const select = (i: number) => {
+    const list = visible();
+    sel = Math.max(0, Math.min(list.length - 1, i));
+    items.forEach((el) => {
+      const on = el === list[sel];
+      el.setAttribute('aria-selected', String(on));
+      el.classList.toggle('bg-hover', on);
+      el.classList.toggle('text-accent', on);
+      el.classList.toggle('text-ink', !on);
+    });
+    const current = list[sel];
+    if (current) {
+      input.setAttribute('aria-activedescendant', current.id);
+      current.scrollIntoView({ block: 'nearest' });
+    } else {
+      input.removeAttribute('aria-activedescendant');
+    }
+  };
+
+  const filter = () => {
+    const raw = input.value;
+    const q = raw.trim().toLowerCase();
+    items.forEach((el) => {
+      el.hidden = q ? !(el.dataset.text ?? '').includes(q) : el.hasAttribute('data-extra');
+    });
+    headers.forEach((h) => {
+      h.hidden = !items.some((el) => el.dataset.group === h.dataset.groupHeader && !el.hidden);
+    });
+    empty.hidden = visible().length > 0;
+    emptyQuery.textContent = raw;
+    select(0);
+  };
+
+  const show = (asHelp = false) => {
+    lastFocus = document.activeElement;
+    open = true;
+    help = asHelp;
+    root.hidden = false;
+    searchView.hidden = asHelp;
+    helpView.hidden = !asHelp;
+    footSearch.hidden = asHelp;
+    footHelp.hidden = !asHelp;
+    panel.setAttribute('aria-label', asHelp ? 'Keyboard shortcuts' : 'Command palette');
+    input.value = '';
+    filter();
+    if (!asHelp) input.focus();
+  };
+
+  const hide = () => {
+    open = false;
+    root.hidden = true;
+    if (lastFocus instanceof HTMLElement) lastFocus.focus();
+  };
+
+  const isTyping = (el: EventTarget | null) =>
+    el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+
+  input.addEventListener('input', filter);
+  root.addEventListener('mousedown', (e) => {
+    if (e.target === root) hide();
+  });
+  items.forEach((el) =>
+    el.addEventListener('mousemove', () => {
+      const i = visible().indexOf(el);
+      if (i !== sel) select(i);
+    }),
+  );
+
+  window.addEventListener('keydown', (e) => {
+    const mod = e.metaKey || e.ctrlKey;
+
+    if (open) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        return hide();
+      }
+      if (help) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        select(sel + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        select(sel - 1);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        visible()[sel]?.click();
+      }
+      return;
+    }
+
+    if (mod && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      return show();
+    }
+    if (isTyping(e.target) || mod || e.altKey) return;
+    if (e.key === '/') {
+      e.preventDefault();
+      const local = document.querySelector<HTMLInputElement>('[data-search-input]');
+      return local ? local.focus() : show();
+    }
+    if (e.key === '?') {
+      e.preventDefault();
+      return show(true);
+    }
+    const target = document.querySelector<HTMLElement>(`[data-hotkey="${CSS.escape(e.key)}"]`);
+    if (target) {
+      e.preventDefault();
+      target.click();
+    }
+  });
+
+  window.addEventListener('palette:open', (e) => show((e as CustomEvent).detail === 'help'));
+</script>

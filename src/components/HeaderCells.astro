@@ -1,5 +1,5 @@
 ---
-import Clock from './Clock.tsx';
+import Clock from './Clock.astro';
 import Arrow from './Arrow.astro';
 import { site, links } from '../data/site';
 ---
@@ -16,7 +16,7 @@ import { site, links } from '../data/site';
   >
     <span class="mb-2 text-muted">based in</span>
     <span>{site.city}, {site.country}</span>
-    <Clock client:load timeZone={site.timeZone} suffix=" local" className="text-muted" />
+    <Clock timeZone={site.timeZone} suffix=" local" class="text-muted" />
   </div>
 
   <div class="flex flex-col gap-1.5 pb-7 pt-5 font-mono text-xs sm:py-8 sm:pl-6 lg:py-10">

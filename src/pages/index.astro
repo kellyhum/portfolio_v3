@@ -7,7 +7,7 @@ import Intro from '../components/Intro.astro';
 import PostList from '../components/PostList.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import StatusBar from '../components/StatusBar.astro';
-import Clock from '../components/Clock.tsx';
+import Clock from '../components/Clock.astro';
 import { site } from '../data/site';
 import { projects } from '../data/projects';
 import { getPostSummaries } from '../lib/posts';
@@ -41,7 +41,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
     </button>
     <span class="bar-cell">© {new Date().getFullYear()} {site.name}</span>
     <span class="flex items-center border-l border-dotted border-bar-rule px-3 py-[7px]">
-      <Clock client:load timeZone={site.timeZone} />
+      <Clock timeZone={site.timeZone} />
     </span>
   </StatusBar>
 </BaseLayout>

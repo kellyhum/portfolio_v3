@@ -1,5 +1,5 @@
 ---
-import BootLabel from './BootLabel.tsx';
+import BootLabel from './BootLabel.astro';
 import { site } from '../data/site';
 
 export type NavItem = {
@@ -37,7 +37,7 @@ const rest = cut > 0 ? path.slice(cut) : '';
       <span class={dark ? 'text-bar-fg' : 'text-ink'}>
         {root}{rest && <span class={dark ? 'text-bar-muted' : 'text-muted'}>{rest}</span>}
       </span>
-      {site.bootLabel && <BootLabel client:load className={dark ? 'text-bar-muted' : 'text-muted'} />}
+      {site.bootLabel && <BootLabel class={dark ? 'text-bar-muted' : 'text-muted'} />}
     </a>
     <div class:list={['flex flex-wrap items-center gap-x-5 gap-y-1', dark ? 'text-bar-muted' : 'text-muted']}>
       {

@@ -1,0 +1,35 @@
+---
+type Props = { timeZone: string; suffix?: string; class?: string };
+const { timeZone, suffix = '', class: cls } = Astro.props;
+---
+
+<span data-clock data-tz={timeZone} data-suffix={suffix} class={cls} style="font-variant-numeric: tabular-nums"
+  >--:--:--{suffix}</span
+>
+
+<script>
+  const clocks = document.querySelectorAll<HTMLElement>('[data-clock]');
+  const formatters = new Map<string, Intl.DateTimeFormat>();
+
+  const format = (tz: string) => {
+    if (!formatters.has(tz)) {
+      formatters.set(
+        tz,
+        new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }),
+      );
+    }
+    return formatters.get(tz)!;
+  };
+
+  const tick = () => {
+    const now = new Date();
+    clocks.forEach((el) => {
+      el.textContent = format(el.dataset.tz!).format(now) + (el.dataset.suffix ?? '');
+    });
+  };
+
+  if (clocks.length) {
+    tick();
+    setInterval(tick, 1000);
+  }
+</script>

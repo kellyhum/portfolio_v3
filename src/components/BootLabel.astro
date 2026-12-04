@@ -1,0 +1,30 @@
+---
+type Props = { class?: string };
+const { class: cls } = Astro.props;
+---
+
+<span data-boot class={cls} aria-hidden="true">&nbsp;</span>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-boot]');
+
+  if (el) {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem('booted') === '1';
+      sessionStorage.setItem('booted', '1');
+    } catch {}
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (seen || reduce) {
+      el.textContent = 'ready';
+    } else {
+      let pct = 0;
+      const id = setInterval(() => {
+        pct = Math.min(100, pct + 4);
+        el.textContent = pct < 100 ? `booting… ${String(pct).padStart(2, '0')}%` : 'ready';
+        if (pct >= 100) clearInterval(id);
+      }, 40);
+    }
+  }
+</script>
