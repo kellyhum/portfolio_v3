@@ -21,7 +21,6 @@ const { Content, headings, remarkPluginFrontmatter: fm } = await render(post);
 
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3).filter((h) => h.slug !== 'footnote-label');
 const file = post.filePath?.split('/').pop() ?? `${post.id}.mdx`;
-const editUrl = site.repo && post.filePath ? `${site.repo}/blob/${site.repoBranch}/${post.filePath}` : '';
 const minutes = shortMinutes(fm.minutesRead);
 ---
 
@@ -107,11 +106,9 @@ const minutes = shortMinutes(fm.minutesRead);
   <div class="h-8"></div>
 
   <StatusBar slot="bottom" mode="READ" path={file}>
-    <Fragment slot="status">{toc[0]?.text ?? `${minutes} · ${fm.wordCount ?? 0} words`}</Fragment>
-    <span class="bar-cell max-sm:hidden">{fm.wordCount ?? 0} words</span>
-    {editUrl && <a href={editUrl} target="_blank" rel="noopener" class="bar-cell max-sm:hidden">edit on github</a>}
+    <Fragment slot="status">{minutes} · {fm.wordCount ?? 0} words</Fragment>
     <a href="/blog/" class="bar-cell"><span class="kbd kbd-dark">esc</span>all posts</a>
-    <span id="sb-progress" class="flex items-center border-l border-dotted border-bar-rule px-3 py-[7px] tabular-nums">0%</span>
+    <a href="#top" data-hotkey="t" class="bar-cell border-l border-dotted border-bar-rule text-bar-fg"><span class="kbd kbd-dark">t</span>top</a>
   </StatusBar>
 </BaseLayout>
 
@@ -127,21 +124,12 @@ const minutes = shortMinutes(fm.minutesRead);
     });
   });
 
-  const article = document.querySelector<HTMLElement>('.post-body');
-  const progress = document.getElementById('sb-progress');
-  const status = document.getElementById('sb-status');
   const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
   const heads = tocLinks
     .map((a) => document.getElementById(a.dataset.toc!))
     .filter((h): h is HTMLElement => !!h);
 
-  const update = () => {
-    if (article && progress) {
-      const r = article.getBoundingClientRect();
-      const total = r.height - window.innerHeight;
-      const pct = total <= 0 ? 100 : Math.round(Math.min(1, Math.max(0, -r.top / total)) * 100);
-      progress.textContent = `${pct}%`;
-    }
+  const highlight = () => {
     let current = heads[0];
     for (const h of heads) if (h.getBoundingClientRect().top < window.innerHeight * 0.3) current = h;
     if (!current) return;
@@ -150,9 +138,8 @@ const minutes = shortMinutes(fm.minutesRead);
       a.classList.toggle('text-accent', on);
       a.classList.toggle('text-muted', !on);
     });
-    if (status) status.textContent = current.textContent ?? '';
   };
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
+  highlight();
+  window.addEventListener('scroll', highlight, { passive: true });
+  window.addEventListener('resize', highlight);
 </script>

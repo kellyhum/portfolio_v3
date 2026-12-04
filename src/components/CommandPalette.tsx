@@ -27,6 +27,7 @@ const SHORTCUTS: [string, string][] = [
     ["j k", "move through posts"],
     ["← →", "previous / next post"],
     ["esc", "back to all posts"],
+    ["t", "back to top"],
 ];
 
 const isTyping = (el: EventTarget | null) =>
