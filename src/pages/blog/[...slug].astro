@@ -35,18 +35,18 @@ const minutes = shortMinutes(fm.minutesRead);
   />
 
   <header class="flex flex-col border-b border-dotted border-rule md:flex-row">
-    <div class="flex shrink-0 flex-col gap-1.5 pt-10 font-mono text-xs text-muted md:basis-[200px] md:pb-5 md:pt-12">
+    <div class="flex shrink-0 flex-col gap-1.5 pt-10 font-mono text-xs text-muted md:basis-50 md:pb-5 md:pt-12">
       <time datetime={post.data.pubDate.toISOString()} class="tabular-nums">{fullDate(post.data.pubDate)}</time>
       <span>{minutes} read</span>
       {post.data.tags.length > 0 && <span class="text-ink">{post.data.tags.map((t) => `#${t}`).join(' ')}</span>}
     </div>
     <div class="min-w-0 flex-1 pb-10 pt-5 md:pt-11">
-      <h1 class="m-0 max-w-[22ch] text-[32px] font-medium leading-[1.2] tracking-[-0.015em] [text-wrap:balance]">
+      <h1 class="m-0 max-w-[22ch] text-[2rem] font-medium leading-[1.2] tracking-[-0.015em] text-balance">
         {post.data.title}
       </h1>
       {
         post.data.description && (
-          <p class="m-0 mt-3.5 max-w-[56ch] font-serif text-[19px] leading-normal text-sub">{post.data.description}</p>
+          <p class="m-0 mt-3.5 max-w-[56ch] font-serif text-[1.1875rem] leading-normal text-sub">{post.data.description}</p>
         )
       }
     </div>
@@ -55,7 +55,7 @@ const minutes = shortMinutes(fm.minutesRead);
   <div class="flex flex-wrap gap-x-12 pb-6 pt-11">
     {
       toc.length > 0 && (
-        <aside aria-label="Contents" class="shrink-0 basis-[152px] font-mono text-xs max-[860px]:hidden">
+        <aside aria-label="Contents" class="shrink-0 basis-38 font-mono text-xs max-[53.75rem]:hidden">
           <nav class="sticky top-6 flex flex-col">
             <span class="mb-2 text-muted">contents</span>
             {toc.map((h) => (
@@ -68,10 +68,10 @@ const minutes = shortMinutes(fm.minutesRead);
       )
     }
 
-    <article class="post-body min-w-0 max-w-[640px] flex-[999_1_520px]">
+    <article class="post-body min-w-0 max-w-160 flex-[999_1_32.5rem]">
       {
         post.data.tldr && post.data.tldr.length > 0 && (
-          <div class="!mt-0 mb-8 border border-dotted border-rule-strong bg-paper-raised px-[18px] py-3.5 font-sans text-[15px] leading-relaxed text-body">
+          <div class="mt-0! mb-8 border border-dotted border-rule-strong bg-paper-raised px-4.5 py-3.5 font-sans text-[0.9375rem] leading-relaxed text-body">
             <span class="mb-1.5 block font-mono text-xs text-muted">tl;dr</span>
             <ul class="m-0 list-['–__'] pl-[1.2em]">
               {post.data.tldr.map((t) => <li>{t}</li>)}

@@ -6,21 +6,21 @@ const { projects } = Astro.props;
 ---
 
 <div class="pb-14 pt-4 md:pt-9">
-  <div class="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] border-l border-t border-dotted border-rule">
+  <div class="grid grid-cols-[repeat(auto-fill,minmax(16.25rem,1fr))] border-l border-t border-dotted border-rule">
     {
       projects.map((p) => (
         <a
           href={p.href ?? '#'}
           target={p.href?.startsWith('http') ? '_blank' : undefined}
           rel={p.href?.startsWith('http') ? 'noopener' : undefined}
-          class="cell box-border flex min-h-[156px] flex-col gap-1.5 border-b border-r border-dotted border-rule px-5 pb-5 pt-[18px] transition-colors"
+          class="cell box-border flex min-h-39 flex-col gap-1.5 border-b border-r border-dotted border-rule px-5 pb-5 pt-4.5 transition-colors"
         >
           <span class="font-mono text-xs text-muted tabular-nums">{p.year}</span>
           <span class="mt-auto flex items-center justify-between text-base font-medium">
             {p.name}
             <Arrow class="arrow" />
           </span>
-          <span class="text-[15px] leading-[1.4] text-sub">{p.description}</span>
+          <span class="text-[0.9375rem] leading-[1.4] text-sub">{p.description}</span>
           <span class="mt-1.5 font-mono text-xs text-muted">{p.stack}</span>
         </a>
       ))

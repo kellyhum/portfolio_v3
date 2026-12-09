@@ -3,6 +3,6 @@ type Props = { dir?: 'out' | 'down'; class?: string };
 const { dir = 'out', class: cls } = Astro.props;
 ---
 
-<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true" class={cls}>
+<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true" class:list={['size-2.5 shrink-0', cls]}>
   {dir === 'out' ? <path d="M2.5 7.5l5-5M3.5 2.5h4v4" /> : <path d="M5 1.5v6M2.5 5L5 7.5 7.5 5M2 9h6" />}
 </svg>

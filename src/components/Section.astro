@@ -4,8 +4,8 @@ const { id, label, last = false } = Astro.props;
 ---
 
 <section id={id} class:list={['flex flex-col md:flex-row', !last && 'border-b border-dotted border-rule']}>
-  <div class="flex shrink-0 flex-col gap-1.5 pt-7 md:basis-[200px] md:pb-4 md:pt-9">
-    <h2 class="m-0 text-[15px] font-medium">{label}</h2>
+  <div class="flex shrink-0 flex-col gap-1.5 pt-7 md:basis-50 md:pb-4 md:pt-9">
+    <h2 class="m-0 text-[0.9375rem] font-medium">{label}</h2>
     <slot name="aside" />
   </div>
   <div class="min-w-0 flex-1">

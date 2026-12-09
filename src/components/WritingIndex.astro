@@ -22,13 +22,13 @@ const years = [...new Set(posts.map((p) => p.year))].map((year) => ({
   posts: posts.filter((p) => p.year === year),
 }));
 
-const on = 'text-ink underline decoration-accent underline-offset-[6px]';
+const on = 'text-ink underline decoration-accent underline-offset-[0.5em]';
 const off = 'text-muted hover:text-ink';
 ---
 
 <header class="flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-dotted border-rule pb-5 pt-7">
-  <h1 class="m-0 shrink-0 basis-[168px] text-[22px] font-medium tracking-[-0.01em]">writing</h1>
-  <div role="group" aria-label="Filter by tag" class="flex grow flex-wrap items-center gap-x-[22px] font-mono text-xs">
+  <h1 class="m-0 shrink-0 basis-42 text-[1.375rem] font-medium tracking-[-0.01em]">writing</h1>
+  <div role="group" aria-label="Filter by tag" class="flex grow flex-wrap items-center gap-x-5.5 font-mono text-xs">
     {
       tags.map((t) => (
         <button
@@ -42,7 +42,7 @@ const off = 'text-muted hover:text-ink';
       ))
     }
   </div>
-  <label class="flex h-11 w-[280px] max-w-full items-center gap-2.5 border border-dotted border-rule-strong bg-paper-raised px-3 font-mono text-[13px]">
+  <label class="flex h-11 w-70 max-w-full items-center gap-2.5 border border-dotted border-rule-strong bg-paper-raised px-3 font-mono text-[0.8125rem]">
     <span class="text-accent">›</span>
     <input
       type="search"
@@ -59,10 +59,10 @@ const off = 'text-muted hover:text-ink';
   {
     years.map((y) => (
       <section data-year class="flex flex-col border-b border-dotted border-rule last:border-b-0 md:flex-row">
-        <div class="shrink-0 pt-6 md:basis-[200px] md:pb-2.5 md:pt-[26px]">
+        <div class="shrink-0 pt-6 md:basis-50 md:pb-2.5 md:pt-6.5">
           <h2 class="m-0 font-mono text-xs font-normal text-muted">{y.year}</h2>
         </div>
-        <div class="min-w-0 flex-1 pb-[22px] pt-1 md:pt-2.5">
+        <div class="min-w-0 flex-1 pb-5.5 pt-1 md:pt-2.5">
           {y.posts.map((p) => (
             <a
               href={p.href}
@@ -72,7 +72,7 @@ const off = 'text-muted hover:text-ink';
               class="row -ml-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-dotted border-rule-soft py-4 pl-3 pr-0 transition-colors last-of-type:border-b-0"
             >
               <span class="shrink-0 basis-16 font-mono text-xs text-muted tabular-nums">{p.date}</span>
-              <span class="flex min-w-0 flex-1 basis-[360px] flex-col gap-1">
+              <span class="flex min-w-0 flex-1 basis-90 flex-col gap-1">
                 <span class="row-title text-base font-medium">{p.title}</span>
                 {p.description && <span class="font-serif text-base leading-[1.45] text-sub">{p.description}</span>}
               </span>
@@ -86,13 +86,13 @@ const off = 'text-muted hover:text-ink';
       </section>
     ))
   }
-  <p data-empty hidden class="m-0 py-12 font-mono text-[13px] text-muted">
+  <p data-empty hidden class="m-0 py-12 font-mono text-[0.8125rem] text-muted">
     no posts match “<span data-empty-query></span>”. press <span class="kbd">esc</span> to clear
   </p>
 </div>
 
 <script>
-  const ON = ['text-ink', 'underline', 'decoration-accent', 'underline-offset-[6px]'];
+  const ON = ['text-ink', 'underline', 'decoration-accent', 'underline-offset-[0.5em]'];
   const OFF = ['text-muted', 'hover:text-ink'];
 
   const list = document.querySelector<HTMLElement>('[data-post-list]');

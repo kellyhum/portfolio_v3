@@ -54,7 +54,7 @@ const shortcuts: [string, string][] = [
         {
           groups.map((g) => (
             <>
-              <div data-group-header={g} class="px-4 pb-1 pt-2.5 font-mono text-[11px] text-muted">
+              <div data-group-header={g} class="px-4 pb-1 pt-2.5 font-mono text-[0.6875rem] text-muted">
                 {g}
               </div>
               {items
@@ -73,7 +73,7 @@ const shortcuts: [string, string][] = [
                     hidden={it.extra}
                     class="flex h-9.5 w-full items-center gap-3 px-4 text-left text-ink hover:text-accent"
                   >
-                    <span class="flex-1 truncate text-[15px]">{it.label}</span>
+                    <span class="flex-1 truncate text-[0.9375rem]">{it.label}</span>
                     {it.hint && <span class="font-mono text-xs text-muted">{it.hint}</span>}
                     {it.key && <span class="kbd">{it.key}</span>}
                   </a>
@@ -95,7 +95,7 @@ const shortcuts: [string, string][] = [
       <ul class="m-0 list-none py-2 pl-0">
         {
           shortcuts.map(([k, label]) => (
-            <li class="flex h-9 items-center justify-between px-4 text-[15px]">
+            <li class="flex h-9 items-center justify-between px-4 text-[0.9375rem]">
               <span>{label}</span>
               <span class="flex gap-1">
                 {k.split(' ').map((part) => (
@@ -108,7 +108,7 @@ const shortcuts: [string, string][] = [
       </ul>
     </div>
 
-    <div class="flex h-9.5 shrink-0 items-center gap-4.5 border-t border-dotted border-rule px-4 font-mono text-[11px] text-muted">
+    <div class="flex h-9.5 shrink-0 items-center gap-4.5 border-t border-dotted border-rule px-4 font-mono text-[0.6875rem] text-muted">
       <span data-foot="search" class="flex items-center gap-4.5">
         <span class="flex items-center gap-1.5"><span class="kbd">↑</span><span class="kbd">↓</span>move</span>
         <span class="flex items-center gap-1.5"><span class="kbd">↵</span>open</span>
